@@ -23,16 +23,9 @@ class Organizer(models.Model):
         External = "External", "External"
 
     organizer_type = models.CharField(
-        max_length=2,
         choices=type.choices,
         default=type.Internal,
     )
-
-    user = models.OneToOneField(
-            User,
-            on_delete=models.CASCADE,
-            related_name='organizer'
-        )
 
 
 class ActivitySchedule(models.Model):
