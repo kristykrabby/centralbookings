@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Activities</h2>
+
+<ul>
+    {% for activity in activity_list %}
+        <li>
+            <a href="{% url 'bookings:activity_detail' activity.pk %}">
+                {{ activity.activity_name }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No activities found.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

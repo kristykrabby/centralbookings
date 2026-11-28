@@ -2,16 +2,8 @@ from django.contrib import admin
 from .models import ActivitySchedule, Activity, Organizer
 
 
-class ActivityInline(admin.TabularInline):
-    model = Activity
-
-
-class ActivityScheduleAdmin(admin.ModelAdmin):
+class ActivityScheduleInline(admin.TabularInline):
     model = ActivitySchedule
-    list_display = ['schedule_id', 'organizer_id', 'activity_id',
-                    'location', 'date', 'start_time', 'end_time', 
-                    'expected_participants']
-#    inlines = [ActivityInline,]
 
 
 class OrganizerAdmin(admin.ModelAdmin):
@@ -20,5 +12,11 @@ class OrganizerAdmin(admin.ModelAdmin):
                     'address', 'organizer_type']
 
 
-admin.site.register(ActivitySchedule, ActivityScheduleAdmin)
+class ActivityAdmin(admin.ModelAdmin):
+    model = Activity
+    list_display = ['activity_id', 'activity_name']
+    inlines = [ActivityScheduleInline]
+
+
 admin.site.register(Organizer, OrganizerAdmin)
+admin.site.register(Activity, ActivityAdmin)

@@ -20,7 +20,3 @@ class ActivityListView(ListView):
 class ActivityDetailView(DetailView):
     model = Activity
     template_name = "activitydetail.html"
-
-    def get_success_url(self):
-        return reverse_lazy('bookings:activity_detail',
-                            kwargs={'pk': self.kwargs['pk']})

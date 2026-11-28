@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Activity Name: {{ activity.activity_name }}</h3>
+<h3>Activity ID: {{ activity.activity_id }}</h3>
+
+<h3>Activity Schedule</h3>
+{% for schedule in activity.activity_schedule.all %}
+    <p>Schedule ID: {{ schedule.schedule_id }}</p>
+    <p>Organizer: {{ schedule.organizer_id.organizer_name }}</p>
+    <p>Location: {{ schedule.location }}</p>
+    <p>Date: {{ schedule.date }}</p>
+    <p>Start Time: {{ schedule.start_time }}</p>
+    <p>End Time: {{ schedule.end_time }}</p>
+    <p>Expected Participants: {{ schedule.expected_participants }}</p>
+    <br>
+{% endfor %}
+{% endblock %}

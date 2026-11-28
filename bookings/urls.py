@@ -1,10 +1,11 @@
 from django.urls import path
-from .views import ActivityListView, ActivityDetailView
+from .views import ActivityDetailView, ActivityListView
 
 app_name = "bookings"
 
 urlpatterns = [
-    path('activities', ActivityListView.as_view(), name='activity_list'),
-    path('activity/<int:pk>/', ActivityDetailView.as_view(),
+    path('activity/', ActivityListView.as_view(),
+         name='activity_list'),
+    path('activity/<str:pk>/', ActivityDetailView.as_view(),
          name='activity_detail'),
 ]
