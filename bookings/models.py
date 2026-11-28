@@ -1,7 +1,38 @@
 from django.db import models
 from django.urls import reverse
+# from accounts.models import Profile
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.core.validators import RegexValidator
+
+
+class Organizer(models.Model):
+    organizer_id = models.CharField(
+        max_length=5,
+        validators=[
+            RegexValidator(
+                regex=r'^\d{5}$',
+                message='Must be exactly 5 digits (e.g., 00001).',
+            )
+        ]
+    )
+    organizer_name = models.CharField(max_length=255)
+    address = models.TextField()
+
+    class type(models.TextChoices):
+        Internal = "Internal", "Internal"
+        External = "External", "External"
+
+    organizer_type = models.CharField(
+        max_length=2,
+        choices=type.choices,
+        default=type.Internal,
+    )
+
+    user = models.OneToOneField(
+            User,
+            on_delete=models.CASCADE,
+            related_name='organizer'
+        )
 
 
 class ActivitySchedule(models.Model):
