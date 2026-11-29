@@ -4,6 +4,8 @@ from django.db.models import Max
 # from accounts.models import Profile
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.core.validators import RegexValidator
+from django.db.models import F, Q
+from django.core.exceptions import ValidationError
 
 
 class Organizer(models.Model):
@@ -48,6 +50,19 @@ class Organizer(models.Model):
         verbose_name = 'organizer'
         verbose_name_plural = 'organizers'
         ordering = ['organizer_id']
+
+
+class ContactPerson(models.Model):
+    organizer = models.OneToOneField(
+        Organizer,
+        on_delete=models.CASCADE,
+        primary_key=True,
+        related_name='contact_person',
+    )
+
+    contact_person_name = models.CharField(max_length=255)
+    contact_email = models.EmailField()
+    contact_number = models.CharField(max_length=20)
 
 
 class Activity(models.Model):
@@ -124,27 +139,30 @@ class ActivitySchedule(models.Model):
         verbose_name = 'activity schedule'
         verbose_name_plural = 'activity schedules'
         ordering = ['schedule_id']
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(end_time__gt=F("start_time")),
+                name="end_time_after_start_time",
+                violation_error_message="End time must be after start time.",
+            )
+        ]
 
-        
+    def clean(self):
+        super().clean()
+        if self.start_time and self.end_time and self.end_time <= self.start_time:
+            raise ValidationError(
+                {"end_time": "End time must be after start time."}
+            )
+
+
 class Participant(models.Model):
     id_number = models.CharField(
         max_length=6,
         primary_key=True,
         editable=False,
-        validators=[
-            RegexValidator(
-                regex=r'^\d{6}$',
-                message='Must be exactly 6 digits (e.g., 000001).',
-            )
-        ],
+        validators=[RegexValidator(regex=r'^\d{6}$',
+                                   message='Must be exactly 6 digits (e.g., 000001).')],
     )
-
-    def save(self, *args, **kwargs):
-        if not self.id_number:
-            last = Participant.objects.aggregate(Max('id_number'))['id_number__max']
-            next_num = int(last) + 1 if last else 1
-            self.id_number = f"{next_num:06d}"
-        super().save(*args, **kwargs)
 
     name = models.CharField(max_length=255)
     birth_date = models.DateField()
@@ -156,19 +174,19 @@ class Participant(models.Model):
         Staff = "Staff", "Staff"
 
     participant_type = models.CharField(
+        max_length=7,
         choices=type.choices,
-        default=type.Student,
+        editable=False,
     )
 
-    if participant_type == type.Student:
-        year_level = models.PositiveIntegerField(
-            validators=[MinValueValidator(1), MaxValueValidator(4)],)
-
-    if participant_type == type.Faculty:
-        course_instructed = models.CharField(max_length=255)
-
-    if participant_type == type.Staff:
-        role = models.CharField(max_length=255)
+    def save(self, *args, **kwargs):
+        if not self.participant_type:
+            raise ValueError("Create a Student, Faculty, or Staff, not a bare Participant.")
+        if not self.id_number:
+            last = Participant.objects.aggregate(Max('id_number'))['id_number__max']
+            next_num = int(last) + 1 if last else 1
+            self.id_number = f"{next_num:06d}"
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.id_number}"
@@ -179,17 +197,43 @@ class Participant(models.Model):
         ordering = ['id_number']
 
 
+class Student(Participant):
+    year_level = models.PositiveIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(4)],
+    )
+
+    def save(self, *args, **kwargs):
+        self.participant_type = Participant.type.Student
+        super().save(*args, **kwargs)
+
+
+class Faculty(Participant):
+    course_instructed = models.CharField(max_length=255)
+
+    def save(self, *args, **kwargs):
+        self.participant_type = Participant.type.Faculty
+        super().save(*args, **kwargs)
+
+
+class Staff(Participant):
+    role = models.CharField(max_length=255)
+
+    def save(self, *args, **kwargs):
+        self.participant_type = Participant.type.Staff
+        super().save(*args, **kwargs)
+
+
 class Attended(models.Model):
     participant = models.ForeignKey(Participant, on_delete=models.CASCADE,
                                     related_name='attendances')
-    activity = models.ForeignKey(Activity, on_delete=models.CASCADE,
+    schedule = models.ForeignKey(ActivitySchedule, on_delete=models.CASCADE,
                                  related_name='attendances')
     attended = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"{self.participant.id_number} - {self.activity.activity_id}"
+        return f"{self.attended}"
 
     class Meta:
         verbose_name = 'attended'
         verbose_name_plural = 'attended'
-        ordering = ['participant', 'activity']
+        ordering = ['participant', 'schedule']
