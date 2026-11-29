@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h2>Update Profile</h2>
+<div class="container">
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <center><button type="submit">Save Changes</button></center>
+</form>
+</div>
+{% endblock %}
