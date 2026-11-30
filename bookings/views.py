@@ -23,6 +23,16 @@ class ActivityScheduleListView(ListView):
     template_name = "activityschedulelist.html"
     context_object_name = "schedules"
 
+    SORT_FIELDS = {
+        "organizer": "organizer_id__organizer_name",
+        "activity": "activity_id__activity_name",
+        "location": "location",
+        "date": "date",
+        "start_time": "start_time",
+        "end_time": "end_time",
+        "expected_participants": "expected_participants",
+    }
+
     def get_queryset(self):
         queryset = ActivitySchedule.objects.select_related('activity_id', 'organizer_id')
 
@@ -37,6 +47,8 @@ class ActivityScheduleListView(ListView):
             end_date = form.cleaned_data.get("end_date")
             time_of_day = form.cleaned_data.get("time")
             locations = form.cleaned_data.get("location")
+            sort_by = form.cleaned_data.get("sort_by")
+            sort_direction = form.cleaned_data.get("sort_direction")
 
             if organizer:
                 queryset = queryset.filter(organizer_id = organizer)
@@ -57,7 +69,16 @@ class ActivityScheduleListView(ListView):
 
             if len(locations) > 0:
                 queryset = queryset.filter(location__in = locations)
-                
+
+            if sort_by in self.SORT_FIELDS:
+                field = self.SORT_FIELDS[sort_by]
+                order_expr = field
+                if sort_direction == "desc":
+                    order_expr = f"-{field}"
+                queryset = queryset.order_by(order_expr)
+            else:
+                queryset = queryset.order_by("schedule_id")
+                    
             return queryset
 
     def get_context_data(self, **kwargs):

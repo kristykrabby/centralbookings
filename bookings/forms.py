@@ -13,6 +13,22 @@ class ActivityScheduleFilterForm(forms.Form):
         ("evening", "Evening")
     ]
 
+    SORT_CHOICES = [
+        ("", "Default Order"),
+        ("organizer", "Organizer"),
+        ("activity", "Activity"),
+        ("location", "Location"),
+        ("date", "Date"),
+        ("start_time", "Start Time"),
+        ("end_time", "End Time"),
+        ("expected_participants", "Expected Participants"),
+    ]
+
+    SORT_DIRECTION = [
+        ("asc", "Ascending"),
+        ("desc", "Descending")
+    ]
+
     organizer = OrganizerChoiceField(
         queryset = Organizer.objects.order_by("organizer_id"),
         required = False,
@@ -42,6 +58,18 @@ class ActivityScheduleFilterForm(forms.Form):
         required = False,
         widget = forms.CheckboxSelectMultiple,
         label = "Location"
+    )
+
+    sort_by = forms.ChoiceField(
+        choices = SORT_CHOICES,
+        required = False,
+        label = "Sort By"
+    )
+
+    sort_direction = forms.ChoiceField(
+        choices = SORT_DIRECTION,
+        required = False,
+        label = "Order"
     )
 
     def __init__(self, *args, **kwargs):

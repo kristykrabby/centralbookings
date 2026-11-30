@@ -27,6 +27,20 @@
             {{ filter_form.location.label_tag }}
             {{ filter_form.location }}
         </div>
+
+        <br>
+
+        <div>
+            {{ filter_form.sort_by.label_tag }}
+            {{ filter_form.sort_by }}
+        </div>
+
+        <div>
+            {{ filter_form.sort_direction.label_tag }}
+            {{ filter_form.sort_direction }}
+        </div>
+
+        <br>
         
         <button type="submit">Apply Filter</button>
         <a href = "{{ request.path }}">Clear Selection</a>
