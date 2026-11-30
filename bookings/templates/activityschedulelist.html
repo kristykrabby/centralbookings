@@ -3,16 +3,51 @@
 {% block content %}
 <h2>Activities</h2>
 
-<ul>
-    {% for activity in activity_list %}
-        <li>
-            <a href="{% url 'bookings:activity_detail' activity.pk %}">
-                {{ activity.activity_name }}
-            </a>
-        </li>
-    {% empty %}
-        <li>No activities found.</li>
-    {% endfor %}
-</ul>
+<div class="content">
+<center><h3>Activity List</h3></center>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Organizer</th>
+            <th>Activity</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Expected Participants</th>
+            {% if user.is_authenticated %}
+            <th>Booking</th>
+            {% endif %}
+        </tr>
+    </thead>
+    {% for schedule in activityschedule_list %}
+    <tbody>
+        <tr>
+            <td>{{ schedule.organizer_id.organizer_name }}</td>
+            <td>{{ schedule.activity_id.activity_name }}</td>
+            <td>{{ schedule.location }}</td>
+            <td>{{ schedule.date }}</td>
+            <td>{{ schedule.start_time }}</td>
+            <td>{{ schedule.end_time }}</td>
+            <td>{{ schedule.expected_participants }}</td>
+            {% if user.is_authenticated %}
 
+            <td>
+                <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="schedule_id" value="{{ schedule.schedule_id }}">
+      {% if schedule.schedule_id in registered_ids %}
+        <button type="submit">Unregister</button>
+      {% else %}
+        <button type="submit">Book</button>
+      {% endif %}
+    </form>
+            
+            </td>
+            {% endif %}
+        </tr>
+    </tbody>
+    {% endfor %}
+</table>
+</div>
 {% endblock %}

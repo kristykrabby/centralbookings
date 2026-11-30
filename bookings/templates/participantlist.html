@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+{% for participant in participant_list %}
+<div class="content">
+<center><h3>Activity Booking Summary</h3></center>
+<div class="information">
+<p><b>Participant:</b> {{ participant.name }}</p>
+<p><b>ID Number:</b> {{ participant.id_number }}</p>
+<p><b>Birth Date:</b> {{ participant.birth_date }}</p>
+<p><b>Department:</b> {{ participant.department }}</p>
+<p><b>Participant Type:</b> {{ participant.participant_type }}</p>
+  {% if participant.participant_type == 'Student' %}
+    <p><b>Year Level:</b> {{ participant.subtype.year_level }}</p>
+  {% elif participant.participant_type == 'Faculty' %}
+    <p><b>Course:</b> {{ participant.subtype.course_instructed }}</p>
+  {% elif participant.participant_type == 'Staff' %}
+    <p><b>Role:</b> {{ participant.subtype.role }}</p>
+  {% endif %}
+</div>
+
+<center><h3>Schedule</h3></center>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Organizer</th>
+            <th>Activity</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Attended</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for attendance in participant.attendances.all %}
+        <tr>
+            <td>{{ attendance.schedule.organizer_id.organizer_name }}</td>
+            <td>{{ attendance.schedule.activity_id.activity_name }}</td>
+            <td>{{ attendance.schedule.date }}</td>
+            <td>{{ attendance.schedule.location }}</td>
+            <td>{{ attendance.schedule.start_time }}</td>
+            <td>{{ attendance.schedule.end_time }}</td>
+            <td>{{ attendance.attended }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</div>
+{% endfor %}
+{% endblock %}

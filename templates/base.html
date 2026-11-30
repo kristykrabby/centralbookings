@@ -16,8 +16,8 @@
         <ul>
             <li><a href="{% url 'homepage' %}">Home</a></li>
             <li><a href="{% url 'bookings:organizer_list' %}">Organizers</a></li>
-            <li><a>Activities</a></li>
-            <li><a>Activity Bookings</a></li>
+            <li><a href="{% url 'bookings:activityschedule_list' %}">Activities</a></li>
+            <li><a href="{% url 'bookings:participant_list' %}">Activity Bookings</a></li>
         </ul>
     </nav>
 </header>
