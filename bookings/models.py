@@ -1,7 +1,5 @@
 from django.db import models
-from django.urls import reverse
 from django.db.models import Max
-# from accounts.models import Profile
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.core.validators import RegexValidator
 from django.db.models import F, Q
@@ -43,9 +41,6 @@ class Organizer(models.Model):
 
     def __str__(self):
         return f"{self.organizer_id}"
-
-#    def get_absolute_url(self):
-#        return reverse('bookings:activity_detail', args=[str(self.pk)])
 
     class Meta:
         verbose_name = 'organizer'
@@ -91,9 +86,6 @@ class Activity(models.Model):
     def __str__(self):
         return f"{self.activity_id}"
 
-    def get_absolute_url(self):
-        return reverse('bookings:activity_detail', args=[str(self.pk)])
-
     class Meta:
         verbose_name = 'activity'
         verbose_name_plural = 'activities'
@@ -132,9 +124,6 @@ class ActivitySchedule(models.Model):
 
     def __str__(self):
         return f"{self.schedule_id}"
-
-#    def get_absolute_url(self):
-#        return reverse('bookings:activity_detail', args=[str(self.pk)])
 
     class Meta:
         verbose_name = 'activity schedule'

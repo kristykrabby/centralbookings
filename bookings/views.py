@@ -2,19 +2,8 @@ from .models import Activity, ActivitySchedule, Organizer
 from bookings.models import Participant, Attended
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
-from django.views.generic.edit import CreateView
-from django.views.generic.edit import UpdateView
-# from accounts.mixins import RoleRequiredMixin
-# from accounts.decorators import role_required
-from django.db.models import Avg
 from django.shortcuts import redirect
-from django.urls import reverse_lazy
-from django.utils import timezone
-
-
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import redirect, get_object_or_404
-from django.views.generic import ListView
+from django.shortcuts import get_object_or_404
 
 
 class ActivityScheduleListView(ListView):

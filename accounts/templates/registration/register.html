@@ -2,7 +2,7 @@
 {% load static %}
 {% block content %}
 <h2>Sign up</h2>
-
+<div class="container">
 <form method="post">
   {% csrf_token %}
   {{ form.non_field_errors }}
@@ -30,6 +30,7 @@
 
   <button type="submit">Sign up</button>
 </form>
+</div>
 
 <script>
   const typeSelect = document.getElementById('id_participant_type');

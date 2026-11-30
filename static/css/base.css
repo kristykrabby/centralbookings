@@ -218,12 +218,12 @@ form button:hover:not(:disabled) {
 .container {
     width: auto;
     border-radius: 10%;
-    border: 1px solid #cc4668;
+    border: 1px solid #003a6c;
     margin-left: 25%;
     margin-right: 25%;
     margin-bottom: 5%;
     padding: 3%;
-    background-color:#ffb6c1;
+    background-color:white;
 }
 
 .content {
