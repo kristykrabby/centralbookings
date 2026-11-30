@@ -6,7 +6,7 @@
 <div class="content">
 <center><h3>Activity Booking Summary</h3></center>
 <div class="information">
-<p><b>Participant:</b> {{ participant.name }}</p>
+<p><b>Participant:</b> {{ participant.full_name }}</p>
 <p><b>ID Number:</b> {{ participant.id_number }}</p>
 <p><b>Birth Date:</b> {{ participant.birth_date }}</p>
 <p><b>Department:</b> {{ participant.department }}</p>
@@ -36,9 +36,9 @@
     <tbody>
         {% for attendance in participant.attendances.all %}
         <tr>
-            <td>{{ attendance.schedule.organizer_id.organizer_name }}</td>
-            <td>{{ attendance.schedule.activity_id.activity_name }}</td>
-            <td>{{ attendance.schedule.date }}</td>
+            <td>{{ attendance.schedule.organizer.organizer_name }}</td>
+            <td>{{ attendance.schedule.activity.activity_name }}</td>
+            <td>{{ attendance.schedule.sch_date }}</td>
             <td>{{ attendance.schedule.location }}</td>
             <td>{{ attendance.schedule.start_time|time:"H:i" }}</td>
             <td>{{ attendance.schedule.end_time|time:"H:i" }}</td>

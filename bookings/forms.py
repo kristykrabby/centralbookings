@@ -1,5 +1,7 @@
 from django import forms
-from .models import Activity, ActivitySchedule, Organizer
+
+from .models import ActivitySchedule, Organizer
+
 
 class OrganizerChoiceField(forms.ModelChoiceField):
     def label_from_instance(self, obj):
@@ -18,7 +20,7 @@ class ActivityScheduleFilterForm(forms.Form):
         ("organizer", "Organizer"),
         ("activity", "Activity"),
         ("location", "Location"),
-        ("date", "Date"),
+        ("sch_date", "Date"),
         ("start_time", "Start Time"),
         ("end_time", "End Time"),
         ("expected_participants", "Expected Participants"),

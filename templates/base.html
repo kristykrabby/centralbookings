@@ -25,8 +25,8 @@
 <div class = "user">
         <nav>
     <ul>
-    {% if user.is_authenticated and  user.participant.name %}
-    <li>Welcome, {{ user.participant.name }}!</li>
+    {% if user.is_authenticated and  user.participant.full_name %}
+    <li>Welcome, {{ user.participant.full_name }}!</li>
     {% elif user.is_authenticated %}
     <li>Welcome, {{ user.username }}!</li>
     {% else %}

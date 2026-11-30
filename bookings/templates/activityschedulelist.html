@@ -64,10 +64,10 @@
     {% for schedule in schedules %}
     <tbody>
         <tr>
-            <td>{{ schedule.organizer_id.organizer_name }}</td>
-            <td>{{ schedule.activity_id.activity_name }}</td>
+            <td>{{ schedule.organizer.organizer_name }}</td>
+            <td>{{ schedule.activity.activity_name }}</td>
             <td>{{ schedule.location }}</td>
-            <td>{{ schedule.date }}</td>
+            <td>{{ schedule.sch_date }}</td>
             <td>{{ schedule.start_time|time:"H:i" }}</td>
             <td>{{ schedule.end_time|time:"H:i" }}</td>
             <td>{{ schedule.expected_participants }}</td>

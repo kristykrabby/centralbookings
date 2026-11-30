@@ -1,22 +1,17 @@
-from .models import Activity, ActivitySchedule, Organizer
-from bookings.models import Participant, Attended
-from django.views.generic.detail import DetailView
-from django.views.generic.list import ListView
-from django.views.generic.edit import CreateView
-from django.views.generic.edit import UpdateView
+from datetime import time
+
 # from accounts.mixins import RoleRequiredMixin
 # from accounts.decorators import role_required
-from django.db.models import Avg
-from django.shortcuts import redirect, render
-from django.urls import reverse_lazy
-from django.utils import timezone
-
-
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import redirect, get_object_or_404
+from django.db.models import F
+from django.shortcuts import get_object_or_404, redirect
 from django.views.generic import ListView
-from datetime import time
+from django.views.generic.detail import DetailView
+
+from bookings.models import Attended, Participant
+
 from .forms import ActivityScheduleFilterForm
+from .models import Activity, ActivitySchedule, Organizer
+
 
 class ActivityScheduleListView(ListView):
     model = ActivitySchedule
@@ -24,17 +19,24 @@ class ActivityScheduleListView(ListView):
     context_object_name = "schedules"
 
     SORT_FIELDS = {
-        "organizer": "organizer_id__organizer_name",
-        "activity": "activity_id__activity_name",
+        "organizer": "organizer__organizer_name",
+        "activity": "activity__activity_name",
         "location": "location",
-        "date": "date",
+        "sch_date": "date_key",
         "start_time": "start_time",
         "end_time": "end_time",
         "expected_participants": "expected_participants",
     }
 
+    @staticmethod
+    def to_date_key(value):
+        return value.year * 10000 + value.month * 100 + value.day
+
     def get_queryset(self):
-        queryset = ActivitySchedule.objects.select_related('activity_id', 'organizer_id')
+        # date_key is the date as a YYYYMMDD number, used to filter and sort
+        queryset = ActivitySchedule.objects.select_related('activity', 'organizer').annotate(
+            date_key=F('sch_year') * 10000 + F('sch_month') * 100 + F('sch_day')
+        )
 
         form = ActivityScheduleFilterForm(self.request.GET or None)
 
@@ -51,14 +53,16 @@ class ActivityScheduleListView(ListView):
             sort_direction = form.cleaned_data.get("sort_direction")
 
             if organizer:
-                queryset = queryset.filter(organizer_id = organizer)
+                queryset = queryset.filter(organizer = organizer)
 
             if start_date and end_date:
-                queryset = queryset.filter(date__range = (start_date, end_date))
+                queryset = queryset.filter(
+                    date_key__range=(self.to_date_key(start_date), self.to_date_key(end_date))
+                )
             elif start_date:
-                queryset = queryset.filter(date = start_date)
+                queryset = queryset.filter(date_key=self.to_date_key(start_date))
             elif end_date:
-                queryset = queryset.filter(date__lte=end_date)
+                queryset = queryset.filter(date_key__lte=self.to_date_key(end_date))
 
             if time_of_day == "morning":
                 queryset = queryset.filter(start_time__lt=time(12, 0))

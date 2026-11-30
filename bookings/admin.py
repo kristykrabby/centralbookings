@@ -1,8 +1,16 @@
 from django.contrib import admin
-from .models import Organizer, ContactPerson
-from .models import ActivitySchedule, Activity
-from .models import Participant, Attended
-from .models import Student, Faculty, Staff
+
+from .models import (
+    Activity,
+    ActivitySchedule,
+    Attended,
+    ContactPerson,
+    Faculty,
+    Organizer,
+    Participant,
+    Staff,
+    Student,
+)
 
 
 class ActivityScheduleInline(admin.TabularInline):
@@ -24,9 +32,26 @@ class AttendedInline(admin.TabularInline):
 
 class OrganizerAdmin(admin.ModelAdmin):
     model = Organizer
-    list_display = ['organizer_id', 'organizer_name',
-                    'address', 'organizer_type']
+    list_display = ['organizer_id', 'organizer_name', 'organizer_type',
+                    'street', 'barangay', 'city', 'region']
     inlines = [ContactPersonInline]
+
+
+class ContactPersonAdmin(admin.ModelAdmin):
+    model = ContactPerson
+    list_display = ['organizer', 'organizer_name', 'con_first', 'con_mi',
+                    'con_last', 'contact_email', 'contact_number']
+    list_select_related = ['organizer']
+    search_fields = ['con_first', 'con_last', 'contact_email',
+                     'organizer__organizer_name']
+
+    @admin.display(description='Organizer name',
+                   ordering='organizer__organizer_name')
+    def organizer_name(self, obj):
+        return obj.organizer.organizer_name
+
+    def get_readonly_fields(self, request, obj=None):
+        return ['organizer'] if obj else []
 
 
 class ActivityAdmin(admin.ModelAdmin):
@@ -37,38 +62,41 @@ class ActivityAdmin(admin.ModelAdmin):
 
 class ActivityScheduleAdmin(admin.ModelAdmin):
     model = ActivitySchedule
-    list_display = ['schedule_id', 'organizer_id',
-                    'activity_id', 'location', 'date',
+    list_display = ['schedule_id', 'organizer', 'activity', 'location',
+                    'sch_month', 'sch_day', 'sch_year',
                     'start_time', 'end_time', 'expected_participants']
     inlines = [AttendedInline]
 
 
-BASE_FIELDS = ['id_number', 'name', 'birth_date', 'department', 'participant_type']
+BASE_FIELDS = ['id_number', 'par_first', 'par_mi', 'par_last',
+               'birth_month', 'birth_day', 'birth_year',
+               'department', 'participant_type']
+SEARCH_FIELDS = ['par_first', 'par_last', 'id_number']
 
 
 class StudentAdmin(admin.ModelAdmin):
     list_display = BASE_FIELDS + ['year_level']
     readonly_fields = ['id_number', 'participant_type']
-    search_fields = ['name', 'id_number']
+    search_fields = SEARCH_FIELDS
     list_filter = ['year_level', 'department']
 
 
 class FacultyAdmin(admin.ModelAdmin):
     list_display = BASE_FIELDS + ['course_instructed']
     readonly_fields = ['id_number', 'participant_type']
-    search_fields = ['name', 'id_number']
+    search_fields = SEARCH_FIELDS
 
 
 class StaffAdmin(admin.ModelAdmin):
     list_display = BASE_FIELDS + ['role']
     readonly_fields = ['id_number', 'participant_type']
-    search_fields = ['name', 'id_number']
+    search_fields = SEARCH_FIELDS
 
 
 class ParticipantAdmin(admin.ModelAdmin):
     list_display = BASE_FIELDS + ['year_level', 'course_instructed', 'role']
     list_filter = ['participant_type', 'department']
-    search_fields = ['name', 'id_number']
+    search_fields = SEARCH_FIELDS
 
     def get_queryset(self, request):
         return super().get_queryset(request).select_related(
@@ -96,5 +124,6 @@ admin.site.register(Student, StudentAdmin)
 admin.site.register(Faculty, FacultyAdmin)
 admin.site.register(Staff, StaffAdmin)
 admin.site.register(Organizer, OrganizerAdmin)
+admin.site.register(ContactPerson, ContactPersonAdmin)
 admin.site.register(Activity, ActivityAdmin)
 admin.site.register(ActivitySchedule, ActivityScheduleAdmin)

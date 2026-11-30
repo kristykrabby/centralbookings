@@ -13,7 +13,9 @@
 
   <hr>
 
-  <p>{{ form.name.label_tag }} {{ form.name }} {{ form.name.errors }}</p>
+  <p>{{ form.par_first.label_tag }} {{ form.par_first }} {{ form.par_first.errors }}</p>
+  <p>{{ form.par_mi.label_tag }} {{ form.par_mi }} {{ form.par_mi.errors }}</p>
+  <p>{{ form.par_last.label_tag }} {{ form.par_last }} {{ form.par_last.errors }}</p>
   <p>{{ form.birth_date.label_tag }} {{ form.birth_date }} {{ form.birth_date.errors }}</p>
   <p>{{ form.department.label_tag }} {{ form.department }} {{ form.department.errors }}</p>
   <p>{{ form.participant_type.label_tag }} {{ form.participant_type }} {{ form.participant_type.errors }}</p>
@@ -25,7 +27,7 @@
     {{ form.course_instructed.label_tag }} {{ form.course_instructed }} {{ form.course_instructed.errors }}
   </p>
   <p id="group-Staff">
-    <label for="id_staff_role">Role:</label> {{ form.staff_role }} {{ form.staff_role.errors }}
+    {{ form.role.label_tag }} {{ form.role }} {{ form.role.errors }}
   </p>
 
   <button type="submit">Sign up</button>
