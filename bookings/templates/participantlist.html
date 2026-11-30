@@ -40,8 +40,8 @@
             <td>{{ attendance.schedule.activity_id.activity_name }}</td>
             <td>{{ attendance.schedule.date }}</td>
             <td>{{ attendance.schedule.location }}</td>
-            <td>{{ attendance.schedule.start_time }}</td>
-            <td>{{ attendance.schedule.end_time }}</td>
+            <td>{{ attendance.schedule.start_time|time:"H:i" }}</td>
+            <td>{{ attendance.schedule.end_time|time:"H:i" }}</td>
             <td>{{ attendance.attended }}</td>
         </tr>
         {% endfor %}

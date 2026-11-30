@@ -9,8 +9,8 @@
     <p>Organizer: {{ schedule.organizer_id.organizer_name }}</p>
     <p>Location: {{ schedule.location }}</p>
     <p>Date: {{ schedule.date }}</p>
-    <p>Start Time: {{ schedule.start_time }}</p>
-    <p>End Time: {{ schedule.end_time }}</p>
+    <p>Start Time: {{ schedule.start_time|time:"H:i" }}</p>
+    <p>End Time: {{ schedule.end_time|time:"H:i" }}</p>
     <p>Expected Participants: {{ schedule.expected_participants }}</p>
     <br>
 {% endfor %}
