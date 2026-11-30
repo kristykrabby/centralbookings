@@ -7,7 +7,7 @@ from django.views.generic.edit import UpdateView
 # from accounts.mixins import RoleRequiredMixin
 # from accounts.decorators import role_required
 from django.db.models import Avg
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 
@@ -15,17 +15,50 @@ from django.utils import timezone
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import redirect, get_object_or_404
 from django.views.generic import ListView
-
+from datetime import time
+from .forms import ActivityScheduleFilterForm
 
 class ActivityScheduleListView(ListView):
     model = ActivitySchedule
     template_name = "activityschedulelist.html"
+    context_object_name = "schedules"
 
     def get_queryset(self):
-        return ActivitySchedule.objects.select_related('activity_id', 'organizer_id')
+        queryset = ActivitySchedule.objects.select_related('activity_id', 'organizer_id')
+
+        form = ActivityScheduleFilterForm(self.request.GET or None)
+
+        if not self.request.GET or not form.is_valid():
+            return queryset
+        
+        if form.is_valid():
+            organizer = form.cleaned_data.get("organizer")
+            start_date = form.cleaned_data.get("start_date")
+            end_date = form.cleaned_data.get("end_date")
+            time_of_day = form.cleaned_data.get("time")
+
+            if organizer:
+                queryset = queryset.filter(organizer_id = organizer)
+
+            if start_date and end_date:
+                queryset = queryset.filter(date__range = (start_date, end_date))
+            elif start_date:
+                queryset = queryset.filter(date = start_date)
+            elif end_date:
+                queryset = queryset.filter(date__lte=end_date)
+
+            if time_of_day == "morning":
+                queryset = queryset.filter(start_time__lt=time(12, 0))
+            elif time_of_day == "afternoon":
+                queryset = queryset.filter(start_time__lt=time(18, 0), start_time__gte=time(12, 0))
+            elif time_of_day == "evening":
+                queryset = queryset.filter(start_time__gte=time(18, 0))
+
+            return queryset
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+        context["filter_form"] = ActivityScheduleFilterForm(self.request.GET or None)
         participant = getattr(self.request.user, 'participant', None)
         if participant:
             context['registered_ids'] = set(

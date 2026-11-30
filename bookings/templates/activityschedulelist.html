@@ -4,6 +4,27 @@
 <h2>Activities</h2>
 
 <div class="content">
+    <form method="get" class="mb-4">
+        <div>
+            {{ filter_form.organizer.label_tag }}
+            {{ filter_form.organizer }}
+        </div>
+
+        <div>
+            {{ filter_form.start_date.label_tag }}
+            {{ filter_form.start_date }}
+
+            {{ filter_form.end_date.label_tag }}
+            {{ filter_form.end_date }}
+        </div>
+
+        <div>
+            {{ filter_form.time.label_tag }}
+            {{ filter_form.time }}
+        </div>
+
+        <button type="submit">Apply Filter</button>
+    </form>
 <center><h3>Activity List</h3></center>
 <table class="table">
     <thead>
@@ -20,7 +41,7 @@
             {% endif %}
         </tr>
     </thead>
-    {% for schedule in activityschedule_list %}
+    {% for schedule in schedules %}
     <tbody>
         <tr>
             <td>{{ schedule.organizer_id.organizer_name }}</td>
