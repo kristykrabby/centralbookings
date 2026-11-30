@@ -36,6 +36,7 @@ class ActivityScheduleListView(ListView):
             start_date = form.cleaned_data.get("start_date")
             end_date = form.cleaned_data.get("end_date")
             time_of_day = form.cleaned_data.get("time")
+            locations = form.cleaned_data.get("location")
 
             if organizer:
                 queryset = queryset.filter(organizer_id = organizer)
@@ -54,6 +55,9 @@ class ActivityScheduleListView(ListView):
             elif time_of_day == "evening":
                 queryset = queryset.filter(start_time__gte=time(18, 0))
 
+            if len(locations) > 0:
+                queryset = queryset.filter(location__in = locations)
+                
             return queryset
 
     def get_context_data(self, **kwargs):

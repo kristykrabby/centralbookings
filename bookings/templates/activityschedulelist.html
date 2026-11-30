@@ -23,7 +23,13 @@
             {{ filter_form.time }}
         </div>
 
+        <div>
+            {{ filter_form.location.label_tag }}
+            {{ filter_form.location }}
+        </div>
+        
         <button type="submit">Apply Filter</button>
+        <a href = "{{ request.path }}">Clear Selection</a>
     </form>
 <center><h3>Activity List</h3></center>
 <table class="table">

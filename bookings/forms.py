@@ -37,5 +37,22 @@ class ActivityScheduleFilterForm(forms.Form):
         label = "Starting Time"
     )
 
+    location = forms.MultipleChoiceField(
+        choices = [],
+        required = False,
+        widget = forms.CheckboxSelectMultiple,
+        label = "Location"
+    )
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        locations = (
+            ActivitySchedule.objects.order_by("location").values_list("location", flat=True).distinct()
+        )
+
+        location_choices = []
+
+        for location in locations:
+            location_choices.append((location, location))
+
+        self.fields["location"].choices = location_choices
