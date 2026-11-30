@@ -3,8 +3,8 @@ from .models import Profile
 
 
 class ProfileAdmin(admin.ModelAdmin):
-    model = Profile
-    list_display = ['user', 'role']
+    list_display = ('user',)
+    search_fields = ('user__username',)
 
 
 admin.site.register(Profile, ProfileAdmin)

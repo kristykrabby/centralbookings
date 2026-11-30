@@ -1,8 +1,10 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic.edit import CreateView, UpdateView
+from django.http import Http404
 from django.urls import reverse_lazy
-from .forms import RegisterForm, ProfileUpdateForm
-from .models import Profile
+from django.views.generic.edit import CreateView, UpdateView
+
+from bookings.models import Participant
+from .forms import RegisterForm, ParticipantUpdateForm
 
 
 class RegisterView(CreateView):
@@ -11,18 +13,14 @@ class RegisterView(CreateView):
     success_url = reverse_lazy('login')
 
 
-class ProfileUpdateView(LoginRequiredMixin, UpdateView):
-    model = Profile
-    form_class = ProfileUpdateForm
+class ParticipantUpdateView(LoginRequiredMixin, UpdateView):
+    model = Participant
+    form_class = ParticipantUpdateForm
     template_name = 'registration/profile_update.html'
-    slug_field = 'user__username'
-    slug_url_kwarg = 'username'
+    success_url = reverse_lazy('homepage')
 
-    def get_queryset(self):
-        return Profile.objects.filter(user=self.request.user)
-
-    def get_object(self):
-        return self.request.user.profile
-
-    def get_success_url(self):
-        return reverse_lazy('homepage')
+    def get_object(self, queryset=None):
+        try:
+            return self.request.user.participant
+        except Participant.DoesNotExist:
+            raise Http404("This account has no participant record.")

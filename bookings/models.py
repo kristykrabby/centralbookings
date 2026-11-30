@@ -6,6 +6,7 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from django.core.validators import RegexValidator
 from django.db.models import F, Q
 from django.core.exceptions import ValidationError
+from django.conf import settings
 
 
 class Organizer(models.Model):
@@ -179,6 +180,14 @@ class Participant(models.Model):
         editable=False,
     )
 
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='participant',
+        null=True,
+        blank=True,
+    )
+
     def save(self, *args, **kwargs):
         if not self.participant_type:
             raise ValueError("Create a Student, Faculty, or Staff, not a bare Participant.")
@@ -190,6 +199,10 @@ class Participant(models.Model):
 
     def __str__(self):
         return f"{self.id_number}"
+
+    @property
+    def subtype(self):
+        return getattr(self, self.participant_type.lower())
 
     class Meta:
         verbose_name = 'participant'

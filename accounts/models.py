@@ -10,11 +10,8 @@ class Profile(models.Model):
         on_delete=models.CASCADE,
         related_name='profile'
     )
-    display_name = models.CharField(max_length=63)
 
     def __str__(self):
-        if self.display_name:
-            return f"{self.display_name}"
         return f"{self.user.username}"
 
 

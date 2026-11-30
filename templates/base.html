@@ -4,9 +4,51 @@
 <head>
     <title>Central Bookings</title>
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Chorasmian&display=swap');
+</style>
 </head>
 
 <body>
+      <header>
+    <nav>
+        <ul>
+            <li><a href="{% url 'homepage' %}">Home</a></li>
+            <li><a href="{% url 'bookings:organizer_list' %}">Organizers</a></li>
+            <li><a>Activities</a></li>
+            <li><a>Activity Bookings</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class = "user">
+        <nav>
+    <ul>
+    {% if user.is_authenticated and  user.participant.name %}
+    <li>Welcome, {{ user.participant.name }}!</li>
+    {% elif user.is_authenticated %}
+    <li>Welcome, {{ user.username }}!</li>
+    {% else %}
+    <li>Welcome, Guest!</li>
+    {% endif %}
+    {% if user.is_authenticated %}
+    <li><div><a href="{% url 'profile_update' request.user.username %}">Edit Profile</a></div>
+    <div><form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form></div>
+    {% else %}
+    <div><a href="{% url 'login' %}">Login</a></div></li>
+    {% endif %}
+    </ul>
+</nav>
+</div>
+
+<div class = "banner">
+    <h1>Central Bookings</h1>
+    </div>
+
     {% block content %}
     {% endblock %}
 </body>

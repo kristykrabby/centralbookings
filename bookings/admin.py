@@ -35,6 +35,14 @@ class ActivityAdmin(admin.ModelAdmin):
     inlines = [ActivityScheduleInline]
 
 
+class ActivityScheduleAdmin(admin.ModelAdmin):
+    model = ActivitySchedule
+    list_display = ['schedule_id', 'organizer_id',
+                    'activity_id', 'location', 'date',
+                    'start_time', 'end_time', 'expected_participants']
+    inlines = [AttendedInline]
+
+
 BASE_FIELDS = ['id_number', 'name', 'birth_date', 'department', 'participant_type']
 
 
@@ -89,3 +97,4 @@ admin.site.register(Faculty, FacultyAdmin)
 admin.site.register(Staff, StaffAdmin)
 admin.site.register(Organizer, OrganizerAdmin)
 admin.site.register(Activity, ActivityAdmin)
+admin.site.register(ActivitySchedule, ActivityScheduleAdmin)

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Organizers</h2>
+
+{% for organizer in organizer_list %}
+<div class="content">
+<center><h3>Organizer Information</h3></center>
+<div class="information">
+    <p><b>Organizer ID:</b> {{ organizer.organizer_id }}</p>
+    <p><b>Organizer Name:</b> {{ organizer.organizer_name }}</p>
+    <p><b>Organizer Type:</b> {{ organizer.organizer_type }}</p>
+    <p><b>Organizer Address:</b> {{ organizer.address }}</p>
+    <p><b>Contact Person:</b> {{ organizer.contact_person.contact_person_name }}</p>
+    <p><b>Contact Email:</b> {{ organizer.contact_person.contact_email }}</p>
+    <p><b>Contact Number:</b> {{ organizer.contact_person.contact_number }}</p>
+</div>
+
+    <center><h3>Activities</h3></center>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Activity</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for schedule in organizer.activity_schedule.all %}
+        <tr>
+            <td>{{ schedule.activity_id.activity_name }}</td>
+            <td>{{ schedule.location }}</td>
+            <td>{{ schedule.date }}</td>
+            <td>{{ schedule.start_time }}</td>
+            <td>{{ schedule.end_time }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+</table>
+
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -1,5 +1,5 @@
 from multiprocessing import context
-from .models import Activity
+from .models import Activity, ActivitySchedule, Organizer
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
 from django.views.generic.edit import CreateView
@@ -12,11 +12,16 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 
 
-class ActivityListView(ListView):
-    model = Activity
-    template_name = "activitylist.html"
+class ActivityScheduleListView(ListView):
+    model = ActivitySchedule
+    template_name = "activityschedulelist.html"
 
 
 class ActivityDetailView(DetailView):
     model = Activity
     template_name = "activitydetail.html"
+
+
+class OrganizerListView(ListView):
+    model = Organizer
+    template_name = "organizerlist.html"

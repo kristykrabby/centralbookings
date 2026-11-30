@@ -1,0 +1,268 @@
+
+body {
+    margin:0;
+    padding:0;
+    font-family: "Noto Sans Chorasmian", sans-serif;
+    background-color: #cfeeff;
+}
+
+header {
+    width:100%;
+    display:flex;
+    background-color:#003a6c;
+}
+
+header nav{
+    width:100%;
+    padding:1%;
+
+}
+
+header nav ul {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin:0;
+    padding:0;
+
+
+
+}
+header nav ul li {
+    list-style: none;
+    display: block;
+
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color:white;
+    font-size: 1.1em;
+    
+}
+
+header nav ul li a:hover {
+    text-decoration: none;
+    color:#cfeeff;
+}
+
+header nav ul li a:active {
+    font-weight: bold;
+
+}
+
+
+.user {
+    width:100%;
+    display:flex;
+    background-color: #cfeeff;
+
+}
+
+.user nav{
+    width:100%;
+    padding:0.5%;
+}
+.user nav ul {
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    margin:0;
+    padding:0;
+
+
+}
+.user nav ul li {
+    list-style: none;
+    display: block;
+    font-size: 1.1em;
+
+
+}
+
+.user nav ul li a {
+    text-decoration: none;
+
+}
+
+.user nav ul li a:hover {
+    text-decoration: none;
+
+}
+
+.user nav ul li a:active {
+    font-weight: bold;
+    text-decoration: none;
+
+}
+
+.user nav ul li div {
+    display: inline-block;
+}
+
+.user nav ul li div a {
+    text-decoration: none;
+
+}
+
+.user nav ul li div a:hover {
+    text-decoration: none;
+
+}
+
+.user nav ul li div a:active {
+    font-weight: bold;
+    text-decoration: none;
+
+}
+
+.banner {
+    width:100%;
+    min-height: 88vh;
+    background-image:url("../images/field.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.banner h1 {
+    color:white;
+    font-size: 6em;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    font-family: "BBH Bogle", sans-serif;
+
+}
+
+
+.cards {
+    display: grid;
+    grid-template-columns:repeat(auto-fit, 313.333333333px);
+    grid-template-rows: auto;
+    gap:10px;
+    justify-content: center;
+    margin:10px 0;
+    align-items:stretch;
+}
+
+.cards figure{
+    width: 100%;
+    height: auto;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    background-color: #ffb6c1;
+    border-radius: 5%;
+    overflow: hidden;
+}
+
+.cards figure:hover{
+    box-sizing: border-box;
+    border:1px solid red;
+}
+
+.cards figure img{
+    width:100%;
+    max-height: 50vh;
+    min-height: 50vh;
+    object-fit: cover;
+}
+
+.cards figure figcaption{
+    margin:2%;
+    text-align: justify;
+}
+
+@media screen and (min-width: 1280px) {
+.cards{
+    grid-template-columns:repeat(4, 313.333333333px);
+    gap:2px;
+}
+
+}
+
+h2 {
+    text-align: center;
+    font-size: 4em;
+    color: #000a56;
+}
+
+form button {
+    background-color: #FFF2F7;
+    border: none;
+    padding: 0.1 rem;
+    font-family: "Noto Sans Chorasmian", sans-serif;
+    font-size: 1rem;
+    width: auto;
+    border-radius: 1rem;
+    color: #2e41d2;
+    box-shadow: 0 0.2rem #ccc;
+    cursor: pointer;
+}
+
+form button:active {
+    color: white;
+    box-shadow: 0 0.2rem #ccc;
+    transform: translateY(0.2rem);
+}
+
+form button:hover:not(:disabled) {
+    background: #2e41d2;
+    color: white;
+    text-shadow: 0 0.1rem #182690;
+}
+
+.container {
+    width: auto;
+    border-radius: 10%;
+    border: 1px solid #cc4668;
+    margin-left: 25%;
+    margin-right: 25%;
+    margin-bottom: 5%;
+    padding: 3%;
+    background-color:#ffb6c1;
+}
+
+.content {
+    width: auto;
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-bottom: 2.5%;
+    margin-top: 5%;
+    padding: 3%;
+    background-color:white;
+}
+
+.information{
+    column-count: 3;
+    margin-top: 2%;
+}
+
+.information p {
+  margin-top: 0;
+}
+
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: center;
+    border: 1px solid #ccc;
+}
+
+.table thead{
+      background-color: #003a6c;
+      color: white
+}
+
+.table thead tr th{
+      padding: 1%;
+}
+
+.table td{
+      padding: 1%;
+}
