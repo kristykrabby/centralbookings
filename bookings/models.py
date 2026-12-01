@@ -83,7 +83,7 @@ class Organizer(models.Model):
         return ", ".join(part for part in parts if part)
 
     def __str__(self):
-        return f"{self.organizer_id} | {self.organizer_name}"
+        return f"{self.organizer_name}"
 
     class Meta:
         verbose_name = 'organizer'
@@ -131,7 +131,7 @@ class Activity(models.Model):
     activity_name = models.CharField(max_length=255)
 
     def __str__(self):
-        return f"{self.activity_id} | {self.activity_name}"
+        return f"{self.activity_name}"
 
     def get_absolute_url(self):
         return reverse('bookings:activity_detail', args=[str(self.pk)])
