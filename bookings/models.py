@@ -33,6 +33,12 @@ def build_date(year, month, day):
         return None
 
 
+def next_id(model, field, prefix):
+    last = model.objects.aggregate(Max(field))[f'{field}__max']
+    next_num = int(last.removeprefix(prefix)) + 1 if last else 1
+    return f"{prefix}{next_num:05d}"
+
+
 def format_name(first, mi, last):
     middle = f"{mi}." if mi else ""
     return " ".join(part for part in (first, middle, last) if part)
@@ -40,22 +46,20 @@ def format_name(first, mi, last):
 
 class Organizer(models.Model):
     organizer_id = models.CharField(
-        max_length=5,
+        max_length=9,
         primary_key=True,
         editable=False,
         validators=[
             RegexValidator(
-                regex=r'^\d{5}$',
-                message='Must be exactly 5 digits (e.g., 00001).',
+                regex=r'^ORG-\d{5}$',
+                message='Must be ORG- followed by 5 digits (e.g., ORG-00001).',
             )
         ],
     )
 
     def save(self, *args, **kwargs):
         if not self.organizer_id:
-            last = Organizer.objects.aggregate(Max('organizer_id'))['organizer_id__max']
-            next_num = int(last) + 1 if last else 1
-            self.organizer_id = f"{next_num:05d}"
+            self.organizer_id = next_id(Organizer, 'organizer_id', 'ORG-')
         super().save(*args, **kwargs)
 
     organizer_name = models.CharField(max_length=255)
@@ -111,22 +115,20 @@ class ContactPerson(models.Model):
 
 class Activity(models.Model):
     activity_id = models.CharField(
-        max_length=8,
+        max_length=9,
         primary_key=True,
         editable=False,
         validators=[
             RegexValidator(
-                regex=r'^\d{8}$',
-                message='Must be exactly 8 digits (e.g., 00000001).',
+                regex=r'^ACT-\d{5}$',
+                message='Must be ACT- followed by 5 digits (e.g., ACT-00001).',
             )
         ],
     )
 
     def save(self, *args, **kwargs):
         if not self.activity_id:
-            last = Activity.objects.aggregate(Max('activity_id'))['activity_id__max']
-            next_num = int(last) + 1 if last else 1
-            self.activity_id = f"{next_num:08d}"
+            self.activity_id = next_id(Activity, 'activity_id', 'ACT-')
         super().save(*args, **kwargs)
 
     activity_name = models.CharField(max_length=255)
@@ -145,22 +147,20 @@ class Activity(models.Model):
 
 class ActivitySchedule(models.Model):
     schedule_id = models.CharField(
-        max_length=7,
+        max_length=9,
         primary_key=True,
         editable=False,
         validators=[
             RegexValidator(
-                regex=r'^\d{7}$',
-                message='Must be exactly 7 digits (e.g., 0000001).',
+                regex=r'^SCH-\d{5}$',
+                message='Must be SCH- followed by 5 digits (e.g., SCH-00001).',
             )
         ],
     )
 
     def save(self, *args, **kwargs):
         if not self.schedule_id:
-            last = ActivitySchedule.objects.aggregate(Max('schedule_id'))['schedule_id__max']
-            next_num = int(last) + 1 if last else 1
-            self.schedule_id = f"{next_num:07d}"
+            self.schedule_id = next_id(ActivitySchedule, 'schedule_id', 'SCH-')
         super().save(*args, **kwargs)
 
     organizer = models.ForeignKey('Organizer', on_delete=models.CASCADE,
