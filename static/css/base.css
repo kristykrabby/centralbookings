@@ -266,3 +266,12 @@ form button:hover:not(:disabled) {
 .table td{
       padding: 1%;
 }
+
+.filter-field {
+    margin-bottom: 1rem;
+}
+
+.sort-order {
+    display: flex;
+    gap: 1rem;
+}

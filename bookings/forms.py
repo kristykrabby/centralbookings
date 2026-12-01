@@ -5,7 +5,7 @@ from .models import ActivitySchedule, Organizer
 
 class OrganizerChoiceField(forms.ModelChoiceField):
     def label_from_instance(self, obj):
-        return f" ({obj.organizer_id}) | {obj.organizer_name}"
+        return f"{obj.organizer_id} | {obj.organizer_name}"
     
 class ActivityScheduleFilterForm(forms.Form):
     TIME_PERIOD_CHOICES = [

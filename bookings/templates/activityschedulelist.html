@@ -5,12 +5,12 @@
 
 <div class="content">
     <form method="get" class="mb-4">
-        <div>
+        <div class="filter-field">
             {{ filter_form.organizer.label_tag }}
             {{ filter_form.organizer }}
         </div>
 
-        <div>
+        <div class="filter-field">
             {{ filter_form.start_date.label_tag }}
             {{ filter_form.start_date }}
 
@@ -18,29 +18,29 @@
             {{ filter_form.end_date }}
         </div>
 
-        <div>
+        <div class="filter-field">
             {{ filter_form.time.label_tag }}
             {{ filter_form.time }}
         </div>
 
-        <div>
+        <div class="filter-field">
             {{ filter_form.location.label_tag }}
             {{ filter_form.location }}
         </div>
 
-        <br>
+        <div class="filter-field sort-order">
 
-        <div>
-            {{ filter_form.sort_by.label_tag }}
-            {{ filter_form.sort_by }}
+            <div class="filter-field">
+                {{ filter_form.sort_by.label_tag }}
+                {{ filter_form.sort_by }}
+            </div>
+
+            <div class="filter-field">
+                {{ filter_form.sort_direction.label_tag }}
+                {{ filter_form.sort_direction }}
+            </div>
+
         </div>
-
-        <div>
-            {{ filter_form.sort_direction.label_tag }}
-            {{ filter_form.sort_direction }}
-        </div>
-
-        <br>
         
         <button type="submit">Apply Filter</button>
         <a href = "{{ request.path }}">Clear Selection</a>
